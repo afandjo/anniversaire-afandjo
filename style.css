@@ -1,0 +1,121 @@
+:root {
+  --bg: #0f172a;
+  --text: #e2e8f0;
+  --accent: #FFD700;
+  --blue: #1E90FF;
+}
+
+* { box-sizing: border-box; margin:0; padding:0; }
+
+html, body {
+  height:100%;
+  font-family: system-ui, sans-serif;
+  background: radial-gradient(1200px 600px at 50% -10%, #1e293b, var(--bg));
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container { text-align: center; }
+
+.card { padding:20px; position: relative; }
+
+.countdown {
+  font-size: clamp(72px, 12vw, 160px);
+  font-weight:900;
+  color:white;
+  text-shadow:0 10px 40px rgba(34,211,238,0.35);
+  animation: pop 400ms ease;
+}
+@keyframes pop { from {transform:scale(.9);opacity:.7} to {transform:scale(1);opacity:1} }
+
+.message { display:none; margin-top:20px; }
+.message h1, .message p, .message img { opacity:0; position: relative; }
+
+#name1 { font-weight:bold; color: var(--accent); }
+#name2 { font-style: italic; color: var(--blue); }
+#date {
+    color: red;           /* texte rouge */
+    font-size: clamp(1rem, 4vw, 2rem); /* taille responsive */
+    margin-top: 10px;     /* un peu d'espace au-dessus */
+    font-weight: bold;    /* optionnel pour mieux ressortir */
+}
+
+
+#cake { width:200px; margin-top:20px; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,.4); }
+
+.show #title { animation: slideDown 1s forwards; }
+.show #name1 { animation: slideLeft 1s forwards; animation-delay:1s; }
+.show #name2 { animation: slideRight 1s forwards; animation-delay:2s; }
+.show #cake { animation: slideUp 1s forwards; animation-delay:3s; }
+
+/* Floating images */
+#floating-images { position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
+.float-img {
+  width:80px;
+  position:absolute;
+  top:50%;
+  left:50%;
+  opacity:0;
+  transform: translate(-50%, -50%);
+  transition: transform 4s linear, opacity 2s;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Final message */
+#final-message { display:none; margin-top:20px; text-align:center; }
+#atr-img { width:200px; border-radius:12px; margin-bottom:10px; }
+#joyeux-msg { font-size:1.2rem; font-weight:bold; margin-top:10px; }
+
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  text-align: center;
+  width: 90%; /* pour mobile */
+}
+
+.card {
+  background: #fff;
+  padding: clamp(15px, 5vw, 30px);
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.countdown {
+  font-size: clamp(3rem, 12vw, 5rem);
+  font-weight: bold;
+  color: #ff4081;
+}
+
+.message h1 {
+  font-size: clamp(1.5rem, 6vw, 3rem);
+}
+
+.message p {
+  font-size: clamp(1rem, 4vw, 2rem);
+}
+
+#cake {
+  width: clamp(100px, 40vw, 200px);
+  margin-top: 20px;
+}
+
+.float-img {
+  width: clamp(50px, 20vw, 100px);
+  position: absolute;
+  opacity: 0; /* devient visible via JS */
+  transition: transform 1s ease;
+}
+
+
